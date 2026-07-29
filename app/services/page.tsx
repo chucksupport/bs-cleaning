@@ -3,12 +3,19 @@ import Link from "next/link";
 import { Droplets, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/site";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { binCleaningPlans, siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Trash bin cleaning and full-service pressure washing — driveways, sidewalks, patios, decks, fences, siding and more across Northeast Ohio.",
+    "Trash bin cleaning from $20 a month, plus full-service pressure washing — driveways, sidewalks, patios, decks, fences, siding and more across Northeast Ohio.",
 };
 
 const pressureWashingSubServices = [
@@ -140,20 +147,65 @@ export default function ServicesPage() {
 
       {/* Pricing */}
       <section className="border-y border-border/60 bg-[#0a0a0a]">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-20 text-center sm:px-6">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Simple, fair pricing
-          </h2>
-          <p className="max-w-xl text-lg text-muted-foreground">
-            Pricing varies by frequency and property — get a free quote in under
-            a minute and we&apos;ll tailor it to you.
-          </p>
-          <Button asChild size="xl">
-            <Link href="/contact">Get My Free Quote</Link>
-          </Button>
-          <p className="text-sm text-muted-foreground">
-            Serving {siteConfig.state} and surrounding areas.
-          </p>
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Simple, fair pricing
+            </h2>
+            <p className="max-w-xl text-lg text-muted-foreground">
+              Trash bin cleaning, priced by how often you want us out. Pick a
+              cadence and we handle the rest.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-10 grid max-w-3xl gap-6 md:grid-cols-2">
+            {binCleaningPlans.map((plan) => (
+              <Card
+                key={plan.name}
+                className={cn(
+                  "h-full border-border/60 bg-background",
+                  plan.highlight && "border-primary/60 ring-1 ring-primary/30"
+                )}
+              >
+                <CardHeader>
+                  {/* Rendered on every card so the prices stay on one line. */}
+                  <div className="mb-1 flex h-6 items-center">
+                    {plan.highlight && (
+                      <span className="inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
+                        Best value
+                      </span>
+                    )}
+                  </div>
+                  <CardTitle className="text-xl">{plan.name}</CardTitle>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="text-4xl font-extrabold tracking-tight">
+                      {plan.price}
+                    </span>
+                    <span className="text-sm text-muted-foreground">
+                      {plan.cadence}
+                    </span>
+                  </div>
+                  <CardDescription className="mt-2 text-base text-muted-foreground">
+                    {plan.body}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-col items-center gap-4 text-center">
+            <p className="max-w-xl text-muted-foreground">
+              Pressure washing is quoted per property — every driveway, deck, and
+              storefront is different. Tell us what you need and we&apos;ll price
+              it out free.
+            </p>
+            <Button asChild size="xl">
+              <Link href="/contact">Get My Free Quote</Link>
+            </Button>
+            <p className="text-sm text-muted-foreground">
+              Serving {siteConfig.state} and surrounding areas.
+            </p>
+          </div>
         </div>
       </section>
     </>
