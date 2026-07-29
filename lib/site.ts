@@ -22,13 +22,6 @@ export const binCleaningPlans = [
     highlight: true,
   },
   {
-    name: "Bi-Monthly",
-    price: "$30",
-    cadence: "every other month",
-    body: "One cleaning every other month for $30. A steady refresh at a lighter cadence.",
-    highlight: false,
-  },
-  {
     name: "One-Time",
     price: "$40",
     cadence: "one cleaning",

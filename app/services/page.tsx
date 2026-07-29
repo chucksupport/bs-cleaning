@@ -158,7 +158,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-3xl gap-6 md:grid-cols-2">
             {binCleaningPlans.map((plan) => (
               <Card
                 key={plan.name}
