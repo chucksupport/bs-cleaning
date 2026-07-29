@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Trash bin cleaning from $20 per cleaning, plus full-service pressure washing — driveways, sidewalks, patios, decks, fences, siding and more across Northeast Ohio.",
+    "Trash bin cleaning from $20 a month, plus full-service pressure washing — driveways, sidewalks, patios, decks, fences, siding and more across Northeast Ohio.",
 };
 
 const pressureWashingSubServices = [

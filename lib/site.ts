@@ -11,28 +11,28 @@ export const siteConfig = {
   email: "info@bstrashbincleaning.com",
 } as const;
 
-// Trash bin cleaning rates. Prices are per cleaning.
+// Trash bin cleaning rates. Each price covers one cleaning at that cadence.
 // Pressure washing stays quote-only — it varies too much by property.
 export const binCleaningPlans = [
   {
     name: "Monthly",
     price: "$20",
-    cadence: "per cleaning",
-    body: "One cleaning every month. Our best rate — bins never get a chance to turn.",
+    cadence: "per month",
+    body: "One cleaning per month for $20. Our best rate — bins never get a chance to turn.",
     highlight: true,
   },
   {
     name: "Bi-Monthly",
     price: "$30",
-    cadence: "per cleaning",
-    body: "One cleaning every other month. A steady refresh at a lighter cadence.",
+    cadence: "every other month",
+    body: "One cleaning every other month for $30. A steady refresh at a lighter cadence.",
     highlight: false,
   },
   {
     name: "One-Time",
     price: "$40",
-    cadence: "per cleaning",
-    body: "A single deep clean, no commitment. Great before a party or after a move.",
+    cadence: "one cleaning",
+    body: "A single deep clean for $40, no commitment. Great before a party or after a move.",
     highlight: false,
   },
 ] as const;
