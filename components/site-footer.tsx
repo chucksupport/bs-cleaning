@@ -59,7 +59,10 @@ export function SiteFooter() {
 
       <div className="border-t border-border/60">
         <div className="mx-auto w-full max-w-6xl px-4 py-6 text-xs text-muted-foreground sm:px-6">
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved. Built by{" "}
+          <a href="https://chuck.support" className="whitespace-nowrap underline underline-offset-4 hover:text-primary">
+            Chuck Support
+          </a>
         </div>
       </div>
     </footer>
