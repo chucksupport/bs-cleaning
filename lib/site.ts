@@ -11,6 +11,10 @@ export const siteConfig = {
   email: "info@bstrashbincleaning.com",
 } as const;
 
+// Next to the box for texts on the quote form. The list keeps these words with
+// each person who ticked it.
+export const textConsent = `${siteConfig.name} may text me about my request at this number, also with automatic texts. How many depends on my request. I don't have to agree to get a quote. Message and data rates may apply. Reply STOP to end, HELP for help.`;
+
 // Trash bin cleaning rates. Each price covers one cleaning at that cadence.
 // Pressure washing stays quote-only — it varies too much by property.
 export const binCleaningPlans = [

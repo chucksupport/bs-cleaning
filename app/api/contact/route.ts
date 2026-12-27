@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 
 import { sendQuoteRequest, type QuoteRequest } from "@/lib/email";
-
-const SERVICE_TYPES = ["trash-bin", "pressure-washing", "both"] as const;
+import { addToList, serviceNames } from "@/lib/leads";
 
 export async function POST(request: Request) {
-  let body: Partial<QuoteRequest>;
+  let body: Partial<QuoteRequest> & { website?: string };
 
   try {
     body = await request.json();
@@ -16,9 +15,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = body.name?.trim();
-  const email = body.email?.trim();
+  // People don't see this field. Robots fill it in, and get no hint that it
+  // gave them away.
+  if (body.website) return NextResponse.json({ ok: true });
+
+  const name = body.name?.trim().slice(0, 200);
+  const email = body.email?.trim().slice(0, 200);
+  const phone = body.phone?.trim().slice(0, 40);
   const serviceType = body.serviceType?.trim();
+  const textOk = body.textOk === true;
 
   if (!name || !email || !serviceType) {
     return NextResponse.json(
@@ -34,23 +39,42 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!SERVICE_TYPES.includes(serviceType as (typeof SERVICE_TYPES)[number])) {
+  if (!Object.hasOwn(serviceNames, serviceType)) {
     return NextResponse.json(
       { ok: false, error: "Please choose a valid service type." },
       { status: 400 }
     );
   }
 
-  const result = await sendQuoteRequest({
+  if (textOk && (phone ?? "").replace(/\D/g, "").length < 10) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Please add your phone number, or untick the box for texts.",
+      },
+      { status: 400 }
+    );
+  }
+
+  const quote: QuoteRequest = {
     name,
     email,
-    phone: body.phone?.trim(),
-    address: body.address?.trim(),
+    phone,
+    address: body.address?.trim().slice(0, 300),
     serviceType,
-    notes: body.notes?.trim(),
-  });
+    notes: body.notes?.trim().slice(0, 3000),
+    textOk,
+    ad: body.ad?.slice(0, 100),
+    adSource: body.adSource?.slice(0, 100),
+  };
 
-  if (!result.ok) {
+  // The request has arrived once either of them has it.
+  const [mail, listed] = await Promise.all([
+    sendQuoteRequest(quote),
+    addToList(quote),
+  ]);
+
+  if (!mail.ok && !listed) {
     return NextResponse.json(
       { ok: false, error: "Something went wrong sending your request." },
       { status: 502 }

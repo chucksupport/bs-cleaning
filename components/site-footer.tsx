@@ -58,8 +58,16 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border/60">
-        <div className="mx-auto w-full max-w-6xl px-4 py-6 text-xs text-muted-foreground sm:px-6">
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 py-6 text-xs text-muted-foreground sm:px-6">
+          <span>
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </span>
+          <Link
+            href="/privacy"
+            className="transition-colors hover:text-primary"
+          >
+            Privacy and texts
+          </Link>
         </div>
       </div>
     </footer>

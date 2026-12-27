@@ -20,3 +20,8 @@ services:
         sync: false
       - key: CONTACT_FORM_FROM
         sync: false
+      # The follow-up list in Lead Collie. Without them only the email goes out.
+      - key: LEAD_COLLIE_URL
+        sync: false
+      - key: LEAD_COLLIE_KEY
+        sync: false

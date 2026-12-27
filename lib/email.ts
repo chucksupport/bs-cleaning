@@ -27,6 +27,9 @@ export type QuoteRequest = {
   address?: string;
   serviceType: string;
   notes?: string;
+  textOk: boolean;
+  ad?: string;
+  adSource?: string;
 };
 
 type SendResult = { ok: true; skipped: boolean } | { ok: false; error: string };
@@ -41,6 +44,8 @@ export async function sendQuoteRequest(
     `Phone: ${data.phone || "—"}`,
     `Address: ${data.address || "—"}`,
     `Service: ${data.serviceType}`,
+    `Texts: ${data.textOk ? "yes, they agreed" : "no, only call or email"}`,
+    ...(data.ad ? [`Came from the ad: ${data.ad}`] : []),
     "",
     "Notes:",
     data.notes || "(none)",
