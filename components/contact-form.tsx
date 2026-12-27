@@ -1,12 +1,15 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { rememberedAd } from "@/lib/ad-tag";
+import { textConsent } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -34,6 +37,9 @@ export function ContactForm() {
       address: formData.get("address"),
       serviceType: formData.get("serviceType"),
       notes: formData.get("notes"),
+      textOk: formData.get("textOk") === "on",
+      website: formData.get("website"),
+      ...rememberedAd(),
     };
 
     try {
@@ -140,8 +146,35 @@ export function ContactForm() {
         />
       </div>
 
+      <div className="grid gap-2 text-sm text-muted-foreground">
+        <label className="flex cursor-pointer items-start gap-3">
+          <input
+            type="checkbox"
+            name="textOk"
+            className="mt-0.5 size-5 shrink-0 accent-primary"
+          />
+          <span>{textConsent}</span>
+        </label>
+        <Link
+          href="/privacy"
+          target="_blank"
+          className="ml-8 w-fit text-primary hover:underline"
+        >
+          Privacy and texts
+        </Link>
+      </div>
+
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label>
+          Website
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
       {status === "error" && error ? (
-        <p className="text-sm text-destructive">{error}</p>
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
       ) : null}
 
       <Button

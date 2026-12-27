@@ -22,7 +22,8 @@ pointed at the time of scaffold).
 | `/services`     | Trash bin cleaning + pressure washing detail, pricing CTA      |
 | `/about`        | Owner story (placeholder), credentials, service-area blurb     |
 | `/service-area` | Ohio cities served (placeholder list)                          |
-| `/contact`      | Quote-request form → `/api/contact` → Resend                   |
+| `/contact`      | Quote-request form → `/api/contact` → Resend and Lead Collie   |
+| `/privacy`      | What happens to form data, and the terms for texts             |
 
 ## Local development
 
@@ -48,6 +49,8 @@ of sending when `RESEND_API_KEY` is missing.
 | `RESEND_API_KEY`    | Prod     | Resend API key. Without it, emails are logged, not sent.        |
 | `CONTACT_FORM_TO`   | Prod     | Inbox that quote requests are delivered to.                     |
 | `CONTACT_FORM_FROM` | Optional | Verified Resend sender. Defaults to `onboarding@resend.dev`.    |
+| `LEAD_COLLIE_URL`   | Optional | Where quote requests go on the follow-up list in Lead Collie.   |
+| `LEAD_COLLIE_KEY`   | Optional | The key for it. Both are in Lead Collie under Settings.         |
 
 ## Deploying to Render
 
